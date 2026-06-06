@@ -1,0 +1,6 @@
+# Normalize line endings. Shell hooks must stay LF or Git Bash chokes on a CRLF shebang.
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.png binary
+*.jpg binary
+*.gif binary
