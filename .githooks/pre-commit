@@ -1,0 +1,9 @@
+#!/bin/sh
+# Gate tests: deterministic, free, fast. Block the commit if they fail (CLAUDE.md).
+# Enable once with: git config core.hooksPath .githooks
+echo "running gate tests..."
+node --test
+if [ $? -ne 0 ]; then
+  echo "gate tests failed — commit blocked. Fix them; do not bypass with --no-verify."
+  exit 1
+fi
